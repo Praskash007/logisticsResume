@@ -19,8 +19,6 @@ font-family:'Poppins',sans-serif;
 scroll-behavior:smooth;
 }
 
-/* BACKGROUND */
-
 body{
 background:linear-gradient(135deg,#000000,#1a0000,#330000);
 color:#f1f5f9;
@@ -47,6 +45,7 @@ nav ul{
 display:flex;
 gap:30px;
 list-style:none;
+flex-wrap:wrap;
 }
 
 nav a{
@@ -78,23 +77,25 @@ width:100%;
 /* HERO */
 
 .hero{
-height:90vh;
+min-height:90vh;
 display:flex;
 align-items:center;
 justify-content:center;
-gap:80px;
+gap:60px;
 padding:0 10%;
+flex-wrap:wrap;
+text-align:center;
 }
 
-/* PROFILE PHOTO */
+/* IMAGE */
 
 .hero img{
-width:420px;
+width:50px;
+max-width:30%;
+height:auto;
 border-radius:15px;
 animation:float 4s ease-in-out infinite;
 }
-
-/* FLOAT ANIMATION */
 
 @keyframes float{
 0%{transform:translateY(0);}
@@ -105,18 +106,14 @@ animation:float 4s ease-in-out infinite;
 /* HERO TEXT */
 
 .hero-text h1{
-font-size:48px;
+font-size:clamp(32px,5vw,48px);
 color:#ff2c2c;
 }
 
 .hero-text h3{
 margin-top:10px;
 font-weight:400;
-}
-
-.hero-text p{
-margin-top:15px;
-max-width:500px;
+font-size:clamp(16px,3vw,22px);
 }
 
 /* BUTTONS */
@@ -125,6 +122,8 @@ max-width:500px;
 margin-top:25px;
 display:flex;
 gap:15px;
+justify-content:center;
+flex-wrap:wrap;
 }
 
 .btn{
@@ -146,7 +145,6 @@ box-shadow:0 0 15px #ff2c2c;
 .btn-outline{
 background:transparent;
 border:2px solid #ff2c2c;
-color:white;
 }
 
 /* SECTION */
@@ -171,8 +169,6 @@ background:#ff2c2c;
 display:block;
 margin-top:8px;
 }
-
-/* FADE ANIMATION */
 
 @keyframes fadeUp{
 from{
@@ -258,31 +254,99 @@ padding:20px;
 background:#000;
 }
 
+/* MOBILE */
+
+@media (max-width:768px){
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+justify-content:center;
+gap:15px;
+}
+
+.hero{
+flex-direction:column;
+gap:40px;
+padding-top:40px;
+}
+
+.hero img{
+width:280px;
+}
+
+section{
+padding:60px 8%;
+}
+
+.skills{
+grid-template-columns:1fr;
+}
+
+.card-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+/* TABLET */
+
+@media (max-width:1024px){
+
+.hero{
+gap:40px;
+}
+
+.hero img{
+width:340px;
+}
+
+section{
+padding:70px 8%;
+}
+
+}
+
+/* LARGE SCREEN */
+
+@media (min-width:1400px){
+
+.hero{
+gap:120px;
+}
+
+.hero img{
+width:500px;
+}
+
+.hero-text h1{
+font-size:60px;
+}
+
+}
+
 </style>
 
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-
 <nav>
 
 <h2>Bhanu Prakash</h2>
 
 <ul>
-
 <li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#education">Education</a></li>
 <li><a href="#contact">Contact</a></li>
-
 </ul>
 
 </nav>
-
-<!-- HERO -->
 
 <section class="hero">
 
@@ -291,7 +355,6 @@ background:#000;
 <div class="hero-text">
 
 <h1>Avula Bhanu Prakash</h1>
-
 <h3>Operations & Logistics Executive</h3>
 
 <div class="buttons">
@@ -308,24 +371,18 @@ background:#000;
 
 </section>
 
-<!-- ABOUT -->
-
 <section id="about">
 
 <h2 class="section-title">About Me</h2>
 
 <p>
-
 Detail-oriented Operations & Logistics professional with hands-on experience in supply 
 chain coordination, inventory handling, documentation, reporting, and material movement 
-tracking. Skilled in daily workflow management, vendor communication, issue resolution, 
-and operational support.
-
+tracking. Skilled in workflow management, vendor communication, issue resolution, and 
+operational support.
 </p>
 
 </section>
-
-<!-- SKILLS -->
 
 <section id="skills">
 
@@ -347,8 +404,6 @@ and operational support.
 
 </section>
 
-<!-- EXPERIENCE -->
-
 <section id="experience">
 
 <h2 class="section-title">Experience</h2>
@@ -358,17 +413,14 @@ and operational support.
 <div class="timeline-item">
 
 <h3>Operations Intern — Hindustan Shipyard Ltd.</h3>
-
 <p>Aug 2025 – Sep 2025</p>
 
 <ul>
-
 <li>Assisted bond store and commercial operations.</li>
 <li>Tracked daily material movement.</li>
 <li>Maintained inward/outward registers.</li>
 <li>Prepared GRN documentation.</li>
 <li>Created operational reports.</li>
-
 </ul>
 
 </div>
@@ -377,8 +429,6 @@ and operational support.
 
 </section>
 
-<!-- EDUCATION -->
-
 <section id="education">
 
 <h2 class="section-title">Education</h2>
@@ -386,49 +436,34 @@ and operational support.
 <div class="card-grid">
 
 <div class="card">
-
 <h3>PGDM – Logistics & Supply Chain Management</h3>
-
 <p>International Institute of Business Studies</p>
-
 <p>2024 – 2026 (Pursuing)</p>
-
 </div>
 
 <div class="card">
-
 <h3>BCA</h3>
-
 <p>KL University, Vijayawada</p>
-
 <p>CGPA: 7.47 / 10</p>
-
 <p>2021 – 2024</p>
-
 </div>
 
 </div>
 
 </section>
-
-<!-- CONTACT -->
 
 <section id="contact" class="contact">
 
 <h2 class="section-title">Contact</h2>
 
 <p>Bangalore, India</p>
-
 <p>📞 +91 6302126502</p>
-
 <p>📧 abprakash444@gmail.com</p>
 
 </section>
 
 <footer>
-
 <p>© 2026 Bhanu Prakash Portfolio</p>
-
 </footer>
 
 <script>
